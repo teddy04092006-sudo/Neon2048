@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Neon2048 — Sliding Tile Puzzle</title>
+  </head>
+  <body>
+    <main class="shell">
+      <header class="hud">
+        <div class="brand">
+          <span class="dot"></span>
+          <h1>NEON 2048</h1>
+        </div>
+        <div class="stats">
+          <div class="stat"><span>SCORE</span><strong id="score">0</strong></div>
+          <div class="stat"><span>BEST</span><strong id="best">0</strong></div>
+          <div class="stat"><span>MOVES</span><strong id="moves">0</strong></div>
+        </div>
+      </header>
+
+      <div class="toolbar">
+        <button id="undo-btn" type="button">Undo</button>
+        <button id="new-btn" type="button">New Game</button>
+      </div>
+
+      <section class="board-wrap">
+        <div id="board" class="board" aria-label="2048 Game Board"></div>
+        <div id="overlay" class="overlay hidden">
+          <div class="card">
+            <h2 id="overlay-title">GAME OVER</h2>
+            <p id="overlay-desc">No more valid moves remaining.</p>
+            <button id="retry-btn" type="button">Play Again</button>
+          </div>
+        </div>
+      </section>
+
+      <footer class="controls">
+        <span>Move: Arrow Keys / WASD / Swipe</span>
+        <span>Undo: Z</span>
+        <span>Restart: R</span>
+      </footer>
+    </main>
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>

@@ -1,0 +1,17 @@
+{
+  "name": "neon-2048",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Neon-themed 2048 sliding puzzle game built with TypeScript and Vite",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc --noEmit && vite build",
+    "preview": "vite preview",
+    "test": "node --test tests/*.test.ts"
+  },
+  "devDependencies": {
+    "typescript": "^5.5.3",
+    "vite": "^5.3.1"
+  }
+}
