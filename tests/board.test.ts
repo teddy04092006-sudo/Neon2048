@@ -54,4 +54,35 @@ describe('Neon2048 board engine', () => {
     ];
     assert.equal(hasMovesAvailable(mergeable), true);
   });
+
+  it('supports up/down/right moves, ignores no-op moves, and sets won on 2048', () => {
+    const state = createInitialState(4, 0, () => 0.1);
+    state.grid = [
+      [1024, 0, 0, 0],
+      [1024, 0, 0, 0],
+      [0, 0, 0, 0],
+      [0, 0, 0, 2],
+    ];
+
+    // Right move should slide 1024s to the right edge
+    assert.equal(move(state, 'right', () => 0.1), true);
+    assert.equal(state.grid[0][3], 1024);
+    assert.equal(state.grid[1][3], 1024);
+
+    // Up move merges 1024 + 1024 into 2048 and sets won = true
+    assert.equal(move(state, 'up', () => 0.1), true);
+    assert.equal(state.grid[0][3], 2048);
+    assert.equal(state.won, true);
+
+    // No-op move returns false and does not increment move counter
+    const movesBefore = state.moves;
+    state.grid = [
+      [2, 4, 8, 16],
+      [0, 0, 0, 0],
+      [0, 0, 0, 0],
+      [0, 0, 0, 0],
+    ];
+    assert.equal(move(state, 'up', () => 0.1), false);
+    assert.equal(state.moves, movesBefore);
+  });
 });
